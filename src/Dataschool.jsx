@@ -3,6 +3,7 @@ import Footer from "./Footer";
 import Navbar from "./Navbar";
 import Cursor from "./Cursor";
 import { useEffect, useRef } from "react";
+import useScrollReveal from "./useScrollReveal";
 
 import DataschoolHero from "./assets/DataschoolHero.png";
 import DataschoolImg1 from "./assets/DataschoolImg1.png";
@@ -12,6 +13,8 @@ import DataschoolImg4 from "./assets/DataschoolImg4.png";
 
 export default function Dataschool() {
   const heroRef = useRef(null);
+  const revealRootRef = useRef(null);
+  useScrollReveal(revealRootRef);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -47,7 +50,7 @@ export default function Dataschool() {
   const title = " DATA SCHOOL";
 
   return (
-    <div className="dataschool">
+    <div className="dataschool" ref={revealRootRef}>
       <Cursor />
       <Navbar />
 
@@ -74,14 +77,14 @@ export default function Dataschool() {
 
       {/* ── DESCRIPTION ── */}
       <div className="dataschool__desc">
-        <div className="dataschool__desc-left">
+        <div className="dataschool__desc-left" data-reveal="text">
           <h2 className="dataschool__headline">
             <span className="hl-sans">Think in</span>
             <br />
             <em className="hl-serif">Data.</em>
           </h2>
         </div>
-        <div className="dataschool__desc-right">
+        <div className="dataschool__desc-right" data-reveal="text">
           <p>
             <strong>Dataschool  App</strong> is a modern learning platform designed to make data and AI education accessible to everyone. It brings together expert-led courses, practical projects, and career-focused learning paths in one unified ecosystem.
           </p>
@@ -90,16 +93,16 @@ export default function Dataschool() {
 
       {/* ── GRID ── */}
       <div className="ds_grid">
-        <div className="ds_grid-item ds_grid-item--full-top">
+        <div className="ds_grid-item ds_grid-item--full-top" data-reveal="image">
           <img src={DataschoolImg1} alt="Dataschool branding showcase layout" />
         </div>
-        <div className="ds_grid-item ds_grid-item--left">
+        <div className="ds_grid-item ds_grid-item--left" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
           <img src={DataschoolImg2} alt="Dataschool app interface" />
         </div>
-        <div className="ds_grid-item ds_grid-item--right">
+        <div className="ds_grid-item ds_grid-item--right" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
           <img src={DataschoolImg3} alt="Dataschool feature showcase" />
         </div>
-        <div className="ds_grid-item ds_grid-item--full-bottom">
+        <div className="ds_grid-item ds_grid-item--full-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
           <img src={DataschoolImg4} alt="Dataschool user experience" />
         </div>
       </div>

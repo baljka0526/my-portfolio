@@ -8,7 +8,6 @@ import khanLogo from "./assets/khanLogo.svg";
 import dataschoolLogo from "./assets/dataschoolLogo.svg";
 import LetsreadLogo from "./assets/LetsreadLogo.svg";
 import { Link } from "react-router-dom";
-import { useEffect } from "react";
 
 const ArrowDiagonal = () => (
   <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
@@ -60,30 +59,19 @@ const projects = [
 ];
 
 export default function FeaturedWorks() {
-  useEffect(() => {
-    const cards = document.querySelectorAll(".card");
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("card--visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-    cards.forEach((card) => observer.observe(card));
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <section className="fw">
-      <h2 className="fw__heading">Featured works</h2>
+      <h2 className="fw__heading" data-reveal="text">Featured works</h2>
 
       <div className="fw__grid">
-        {projects.map((p) => (
-          <Link key={p.id} to={p.href} className="card">
+        {projects.map((p, index) => (
+          <Link
+            key={p.id}
+            to={p.href}
+            className="card"
+            data-reveal="image"
+            style={{ "--reveal-delay": `${index * 90}ms` }}
+          >
             <div className={`card__img ${p.bg}`}>
               {p.logo && (
                 <img

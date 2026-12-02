@@ -3,6 +3,7 @@ import Footer from "./Footer";
 import Navbar from "./Navbar";
 import Cursor from "./Cursor";
 import { useEffect, useRef } from "react";
+import useScrollReveal from "./useScrollReveal";
 
 import KhanHero from "./assets/KhanHero.png";
 import KhanImg1 from "./assets/KhanImg1.png";
@@ -12,6 +13,8 @@ import KhanImg4 from "./assets/KhanImg4.png";
 
 export default function Khan() {
   const heroRef = useRef(null);
+  const revealRootRef = useRef(null);
+  useScrollReveal(revealRootRef);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -47,7 +50,7 @@ export default function Khan() {
   const title = "KHAN BANK";
 
   return (
-    <div className="khan">
+    <div className="khan" ref={revealRootRef}>
       <Cursor />
       <Navbar />
 
@@ -74,14 +77,14 @@ export default function Khan() {
 
       {/* ── DESCRIPTION ── */}
       <div className="khan__desc">
-        <div className="khan__desc-left">
+        <div className="khan__desc-left" data-reveal="text">
           <h2 className="khan__headline">
             <span className="hl-sans">Growing</span>
             <br />
             <em className="hl-sans">Together.</em>
           </h2>
         </div>
-        <div className="khan__desc-right">
+        <div className="khan__desc-right" data-reveal="text">
           <p>
             <strong>Khan Bank App</strong> is a modern digital banking platform built to make everyday finance seamless, secure, and accessible. It brings together banking, payments, savings, lending, lifestyle services, and smart digital experiences into one intuitive ecosystem designed for speed, convenience, and personalized financial management.
           </p>
@@ -90,16 +93,16 @@ export default function Khan() {
 
       {/* ── GRID ── */}
       <div className="khan__grid">
-        <div className="khan__grid-item khan__grid-item--top-left">
+        <div className="khan__grid-item khan__grid-item--top-left" data-reveal="image">
           <img src={KhanImg1} alt="Khan branding showcase layout" />
         </div>
-        <div className="khan__grid-item khan__grid-item--top-right">
+        <div className="khan__grid-item khan__grid-item--top-right" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
           <img src={KhanImg2} alt="Khan app interface" />
         </div>
-        <div className="khan__grid-item khan__grid-item--full-middle">
+        <div className="khan__grid-item khan__grid-item--full-middle" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
           <img src={KhanImg3} alt="Khan feature showcase" />
         </div>
-        <div className="khan__grid-item khan__grid-item--full-bottom">
+        <div className="khan__grid-item khan__grid-item--full-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
           <img src={KhanImg4} alt="Khan user experience" />
         </div>
       </div>

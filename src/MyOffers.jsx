@@ -36,8 +36,8 @@ export default function MyOffers() {
     <section className="mo">
       {/* Heading */}
       <div className="mo__header">
-        <h2 className="mo__title">My offers</h2>
-        <p className="mo__sub">Straight to the business, right? I'll make it simple.</p>
+        <h2 className="mo__title" data-reveal="text">My offers</h2>
+        <p className="mo__sub" data-reveal="text">Straight to the business, right? I'll make it simple.</p>
       </div>
 
       {/* Cards — badge is absolute inside here, behind first card */}
@@ -46,8 +46,13 @@ export default function MyOffers() {
         {/* Badge tucked behind the first card */}
         <div className="mo__badge">Kind of Bestseller</div>
 
-        {offers.map((o) => (
-          <div key={o.id} className="offer">
+        {offers.map((o, index) => (
+          <div
+            key={o.id}
+            className="offer"
+            data-reveal="image"
+            style={{ "--reveal-delay": `${index * 120}ms` }}
+          >
             <div className="offer__top">
               <div className="offer__meta">
                 <span className="offer__name">{o.name}</span>

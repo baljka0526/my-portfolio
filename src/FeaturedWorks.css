@@ -145,33 +145,6 @@
   .fw__heading { font-size: 40px; }
 }
 
-/* ── Scroll reveal animation ── */
 .fw__grid {
   overflow: visible;
 }
-
-.card {
-  opacity: 0;
-  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/* Left column cards slide from left */
-.card:nth-child(odd) {
-  transform: translateX(-60px) translateY(20px);
-}
-
-/* Right column cards slide from right */
-.card:nth-child(even) {
-  transform: translateX(60px) translateY(20px);
-}
-
-/* When visible */
-.card.card--visible {
-  opacity: 1;
-  transform: translateX(0) translateY(0);
-}
-
-/* Stagger the two cards slightly */
-.card:nth-child(2) { transition-delay: 0.1s; }
-.card:nth-child(3) { transition-delay: 0.1s; }
-.card:nth-child(4) { transition-delay: 0.2s; }

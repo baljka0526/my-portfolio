@@ -8,16 +8,21 @@ import Khan from './Khan';
 import Dataschool from './Dataschool';
 import Letsread from './Letsread';
 import Cursor from './Cursor';
+import { useRef } from 'react';
+import useScrollReveal from './useScrollReveal';
 
 function Home() {
+  const revealRootRef = useRef(null);
+  useScrollReveal(revealRootRef);
+
   return (
-    <>
+    <main ref={revealRootRef}>
       <Cursor />
       <Hero />
       <FeaturedWorks />
       <MyOffers />
       <Footer />
-    </>
+    </main>
   );
 }
 

@@ -3,6 +3,7 @@ import Footer from "./Footer";
 import Navbar from "./Navbar";
 import Cursor from "./Cursor";
 import { useEffect, useRef } from "react";
+import useScrollReveal from "./useScrollReveal";
 
 import LetsreadHero from "./assets/LetsreadHero.png";
 import LetsreadImg1 from "./assets/LetsreadImg1.png";
@@ -12,6 +13,8 @@ import LetsreadImg4 from "./assets/LetsreadImg4.png";
 
 export default function Letsread() {
   const heroRef = useRef(null);
+  const revealRootRef = useRef(null);
+  useScrollReveal(revealRootRef);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -47,7 +50,7 @@ export default function Letsread() {
   const title = " LET'S READ";
 
   return (
-    <div className="lr">
+    <div className="lr" ref={revealRootRef}>
       <Cursor />
       <Navbar />
 
@@ -74,14 +77,14 @@ export default function Letsread() {
 
       {/* ── DESCRIPTION ── */}
       <div className="lr__desc">
-        <div className="lr__desc-left">
+        <div className="lr__desc-left" data-reveal="text">
           <h2 className="lr__headline">
             <span className="hl-sans">Connect, Create,</span>
             <br />
             <em className="hl-sans">Read, Thrive.</em>
           </h2>
         </div>
-        <div className="lr__desc-right">
+        <div className="lr__desc-right" data-reveal="text">
           <p>
             <strong>Let's Read</strong> is a digital learning platform designed to support children's reading and literacy development. It brings together engaging stories, educational books, and interactive learning experiences in one safe and accessible environment.
           </p>
@@ -90,16 +93,16 @@ export default function Letsread() {
 
       {/* ── GRID ── */}
       <div className="lr__grid">
-        <div className="lr__grid-item lr__grid-item--full-top">
+        <div className="lr__grid-item lr__grid-item--full-top" data-reveal="image">
           <img src={LetsreadImg1} alt="Letsread branding showcase layout" />
         </div>
-        <div className="lr__grid-item lr__grid-item--right">
+        <div className="lr__grid-item lr__grid-item--right" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
           <img src={LetsreadImg2} alt="Letsread app interface" />
         </div>
-        <div className="lr__grid-item lr__grid-item--left-tall">
+        <div className="lr__grid-item lr__grid-item--left-tall" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
           <img src={LetsreadImg3} alt="Letsread feature showcase" />
         </div>
-        <div className="lr__grid-item lr__grid-item--right-bottom">
+        <div className="lr__grid-item lr__grid-item--right-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
           <img src={LetsreadImg4} alt="Letsread user experience" />
         </div>
       </div>

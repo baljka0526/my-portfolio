@@ -3,6 +3,7 @@ import Footer from "./Footer";
 import Navbar from "./Navbar";
 import Cursor from "./Cursor";
 import { useEffect, useRef } from "react";
+import useScrollReveal from "./useScrollReveal";
 
 import digipayHero from "./assets/digipay-hero.png";
 import digipayImg1 from "./assets/digipay-img1.png";
@@ -12,6 +13,8 @@ import digipayImg4 from "./assets/digipay-img4.png";
 
 export default function Digipay() {
   const heroRef = useRef(null);
+  const revealRootRef = useRef(null);
+  useScrollReveal(revealRootRef);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -47,7 +50,7 @@ export default function Digipay() {
   const title = "DIGIPAY";
 
   return (
-    <div className="dp">
+    <div className="dp" ref={revealRootRef}>
       <Cursor />
       <Navbar />
 
@@ -69,14 +72,14 @@ export default function Digipay() {
 
       {/* ── DESCRIPTION ── */}
       <div className="dp__desc">
-        <div className="dp__desc-left">
+        <div className="dp__desc-left" data-reveal="text">
           <h2 className="dp__headline">
             <span className="hl-sans">Built to</span>
             <br />
             <em className="hl-serif">Last.</em>
           </h2>
         </div>
-        <div className="dp__desc-right">
+        <div className="dp__desc-right" data-reveal="text">
           <p>
             <strong>Digi Pay</strong> is a next-generation Mongolian superapp
             designed to simplify everyday financial life through one connected
@@ -89,16 +92,16 @@ export default function Digipay() {
 
       {/* ── GRID ── */}
       <div className="dp__grid">
-        <div className="dp__grid-item dp__grid-item--full-top">
+        <div className="dp__grid-item dp__grid-item--full-top" data-reveal="image">
           <img src={digipayImg1} alt="Digipay branding showcase layout" />
         </div>
-        <div className="dp__grid-item dp__grid-item--left">
+        <div className="dp__grid-item dp__grid-item--left" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
           <img src={digipayImg2} alt="Digipay app interface" />
         </div>
-        <div className="dp__grid-item dp__grid-item--right-tall">
+        <div className="dp__grid-item dp__grid-item--right-tall" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
           <img src={digipayImg3} alt="Digipay feature showcase" />
         </div>
-        <div className="dp__grid-item dp__grid-item--left-bottom">
+        <div className="dp__grid-item dp__grid-item--left-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
           <img src={digipayImg4} alt="Digipay user experience" />
         </div>
       </div>

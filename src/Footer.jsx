@@ -11,7 +11,7 @@ export default function Footer() {
     <footer className="footer">
 
       {/* Top — heading + CTA */}
-      <div className="footer__top">
+      <div className="footer__top" data-reveal="text">
         <div className="footer__heading">
           <p className="footer__h1">Have a project in mind?</p>
           <span className="footer__h2" aria-hidden="true">Let's talk!</span>
@@ -22,7 +22,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom — contact + socials */}
-      <div className="footer__bottom">
+      <div className="footer__bottom" data-reveal="text">
         <div className="footer__col">
           <span className="footer__col-label">Contact me:</span>
           <div className="footer__col-links">

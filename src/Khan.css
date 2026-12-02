@@ -93,16 +93,20 @@ a, button, input, textarea, select {
 
 .khan__title-letter span {
   display: inline-block;
-  transform: translateY(110%) rotateX(400deg);
+  opacity: 0;
+  transform: translateY(110%) rotateX(-80deg);
   transform-origin: bottom center;
-  animation: maskReveal 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  backface-visibility: hidden;
+  animation: maskReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @keyframes maskReveal {
   from {
-    transform: translateY(110%) rotateX(400deg);
+    opacity: 0;
+    transform: translateY(110%) rotateX(-80deg);
   }
   to {
+    opacity: 1;
     transform: translateY(0) rotateX(0deg);
   }
 }
