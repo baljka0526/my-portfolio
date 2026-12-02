@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import Cursor from "./Cursor";
 import { useEffect, useRef } from "react";
 import useScrollReveal from "./useScrollReveal";
+import ScrollWordReveal from "./ScrollWordReveal";
 
 import LetsreadHero from "./assets/LetsreadHero.png";
 import LetsreadImg1 from "./assets/LetsreadImg1.png";
@@ -84,10 +85,10 @@ export default function Letsread() {
             <em className="hl-sans">Read, Thrive.</em>
           </h2>
         </div>
-        <div className="lr__desc-right" data-reveal="text">
-          <p>
+        <div className="lr__desc-right">
+          <ScrollWordReveal>
             <strong>Let's Read</strong> is a digital learning platform designed to support children's reading and literacy development. It brings together engaging stories, educational books, and interactive learning experiences in one safe and accessible environment.
-          </p>
+          </ScrollWordReveal>
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import Cursor from "./Cursor";
 import { useEffect, useRef } from "react";
 import useScrollReveal from "./useScrollReveal";
+import ScrollWordReveal from "./ScrollWordReveal";
 
 import DataschoolHero from "./assets/DataschoolHero.png";
 import DataschoolImg1 from "./assets/DataschoolImg1.png";
@@ -84,10 +85,10 @@ export default function Dataschool() {
             <em className="hl-serif">Data.</em>
           </h2>
         </div>
-        <div className="dataschool__desc-right" data-reveal="text">
-          <p>
+        <div className="dataschool__desc-right">
+          <ScrollWordReveal>
             <strong>Dataschool  App</strong> is a modern learning platform designed to make data and AI education accessible to everyone. It brings together expert-led courses, practical projects, and career-focused learning paths in one unified ecosystem.
-          </p>
+          </ScrollWordReveal>
         </div>
       </div>
 

@@ -1,65 +1,9 @@
-import { Fragment, useEffect, useRef } from "react";
 import Navbar from "./Navbar";
+import ScrollWordReveal from "./ScrollWordReveal";
 import "./Hero.css";
 
 const bio =
   "I design products people trust. As a UX Designer with expertise in business, finance, and digital innovation, I create experiences that balance user needs with business growth. From banking apps to AI products, I focus on turning complexity into clarity.";
-
-function ScrollWordReveal({ text }) {
-  const paragraphRef = useRef(null);
-  const words = text.split(/\s+/);
-
-  useEffect(() => {
-    const paragraph = paragraphRef.current;
-    if (!paragraph || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-
-    const wordElements = paragraph.querySelectorAll(".hero__bio-word");
-    let revealedCount = 0;
-    let frameId = null;
-
-    const updateReveal = () => {
-      frameId = null;
-      const { top } = paragraph.getBoundingClientRect();
-      const start = window.innerHeight * 0.82;
-      const end = window.innerHeight * 0.22;
-      const progress = Math.min(1, Math.max(0, (start - top) / (start - end)));
-      const nextCount = Math.ceil(progress * wordElements.length);
-
-      for (let i = revealedCount; i < nextCount; i += 1) {
-        wordElements[i].classList.add("is-word-revealed");
-      }
-      for (let i = nextCount; i < revealedCount; i += 1) {
-        wordElements[i].classList.remove("is-word-revealed");
-      }
-      revealedCount = nextCount;
-    };
-
-    const scheduleUpdate = () => {
-      if (frameId === null) frameId = window.requestAnimationFrame(updateReveal);
-    };
-
-    updateReveal();
-    window.addEventListener("scroll", scheduleUpdate, { passive: true });
-    window.addEventListener("resize", scheduleUpdate);
-
-    return () => {
-      window.removeEventListener("scroll", scheduleUpdate);
-      window.removeEventListener("resize", scheduleUpdate);
-      if (frameId !== null) window.cancelAnimationFrame(frameId);
-    };
-  }, []);
-
-  return (
-    <p className="hero__bio" ref={paragraphRef}>
-      {words.map((word, index) => (
-        <Fragment key={`${word}-${index}`}>
-          <span className="hero__bio-word">{word}</span>
-          {index < words.length - 1 ? " " : null}
-        </Fragment>
-      ))}
-    </p>
-  );
-}
 
 export default function Hero() {
   return (
@@ -94,7 +38,7 @@ export default function Hero() {
 
       {/* ── About gradient block ── */}
       <div className="hero__about">
-        <ScrollWordReveal text={bio} />
+        <ScrollWordReveal className="hero__bio">{bio}</ScrollWordReveal>
         <p className="hero__sub" data-reveal="text">Creating Meaning</p>
       </div>
     </div>

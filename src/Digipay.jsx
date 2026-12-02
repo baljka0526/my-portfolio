@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import Cursor from "./Cursor";
 import { useEffect, useRef } from "react";
 import useScrollReveal from "./useScrollReveal";
+import ScrollWordReveal from "./ScrollWordReveal";
 
 import digipayHero from "./assets/digipay-hero.png";
 import digipayImg1 from "./assets/digipay-img1.png";
@@ -79,14 +80,14 @@ export default function Digipay() {
             <em className="hl-serif">Last.</em>
           </h2>
         </div>
-        <div className="dp__desc-right" data-reveal="text">
-          <p>
+        <div className="dp__desc-right">
+          <ScrollWordReveal>
             <strong>Digi Pay</strong> is a next-generation Mongolian superapp
             designed to simplify everyday financial life through one connected
             digital ecosystem. It combines payments, banking, lifestyle
             services, and mini-app experiences into a single platform built for
             speed, convenience, and personalization.
-          </p>
+          </ScrollWordReveal>
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import Cursor from "./Cursor";
 import { useEffect, useRef } from "react";
 import useScrollReveal from "./useScrollReveal";
+import ScrollWordReveal from "./ScrollWordReveal";
 
 import KhanHero from "./assets/KhanHero.png";
 import KhanImg1 from "./assets/KhanImg1.png";
@@ -84,10 +85,10 @@ export default function Khan() {
             <em className="hl-sans">Together.</em>
           </h2>
         </div>
-        <div className="khan__desc-right" data-reveal="text">
-          <p>
+        <div className="khan__desc-right">
+          <ScrollWordReveal>
             <strong>Khan Bank App</strong> is a modern digital banking platform built to make everyday finance seamless, secure, and accessible. It brings together banking, payments, savings, lending, lifestyle services, and smart digital experiences into one intuitive ecosystem designed for speed, convenience, and personalized financial management.
-          </p>
+          </ScrollWordReveal>
         </div>
       </div>
 

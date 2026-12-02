@@ -129,27 +129,7 @@ a { text-decoration: none; color: inherit; }
   animation: fadeUp 0.6s ease both 0.20s;
 }
 .hero__bio { font-weight: 400; font-size: 32px; line-height: 36px; color: var(--white); max-width: 900px; }
-.hero__bio-word {
-  display: inline-block;
-  opacity: 0.32;
-  transform: translate3d(0, 0.12em, 0);
-  transition:
-    opacity 280ms ease,
-    transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.hero__bio-word.is-word-revealed {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-}
 .hero__sub { font-family: 'Playfair Display', serif; font-weight: 500; font-style: italic; font-size: 56px; line-height: 60px; color: var(--white); }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero__bio-word {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-}
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }

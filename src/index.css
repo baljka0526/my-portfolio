@@ -34,6 +34,12 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-word-reveal__word {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .dp__title-letter span,
   .khan__title-letter span,
   .dataschool__title-letter span,
@@ -41,6 +47,22 @@ body {
     opacity: 1;
     transform: none;
     animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-word-reveal--active .scroll-word-reveal__word {
+    display: inline-block;
+    opacity: 0.32;
+    transform: translate3d(0, 0.12em, 0);
+    transition:
+      opacity 280ms ease,
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .scroll-word-reveal--active .scroll-word-reveal__word.is-word-revealed {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 }
 
