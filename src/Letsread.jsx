@@ -113,8 +113,8 @@ export default function Letsread() {
 
       <ProjectContribution classPrefix="lr">
         {t(
-          "I joined Phase 2 of Let’s Read, a children’s reading platform. We introduced Pathway to help children build a reading habit and explored how game mechanics could make the experience more engaging. I enjoyed designing from a young child’s perspective, and working with an international client added another dimension to the project.",
-          "Let's read хүүхдийн ном унших платформын хүрээнд Phase 2 дээр орж ажилласан. Энэ төслийн хүрээнд ном унших дадал суулгах Pathway гэх зүйлийг шинээр оруулж ирсэн бөгөөд илүү Gamified experience-г оруулж өгөхийг зорьсон. Бага насны хүүхдийн сэтгэхүйгээр харж дизайн гаргах маш сонирхолтой байсан. Мөн төслийн захиалагч тал нь гадны байгууллага байсан тул илүү сонирхолтой болгосон."
+          "I joined Phase 2 of Let’s Read, a children’s reading platform, when I was working at Procraft. We introduced Pathway to help children build a reading habit and explored how game mechanics could make the experience more engaging. I enjoyed designing from a young child’s perspective, and working with an international client added another dimension to the project.",
+          "Let's read хүүхдийн ном унших платформын хүрээнд Procraft компанид ажиллаж байхдаа Phase 2 дээр орж ажилласан. Энэ төслийн хүрээнд ном унших дадал суулгах Pathway гэх зүйлийг шинээр оруулж ирсэн бөгөөд илүү Gamified experience-г оруулж өгөхийг зорьсон. Бага насны хүүхдийн сэтгэхүйгээр харж дизайн гаргах маш сонирхолтой байсан. Мөн төслийн захиалагч тал нь гадны байгууллага байсан тул илүү сонирхолтой болгосон."
         )}
       </ProjectContribution>
 
