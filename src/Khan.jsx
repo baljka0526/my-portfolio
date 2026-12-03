@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 import useScrollReveal from "./useScrollReveal";
 import ScrollWordReveal from "./ScrollWordReveal";
 
-import KhanHero from "./assets/KhanHero.png";
+import { projectHeroes } from "./projectHeroes";
 import KhanImg1 from "./assets/KhanImg1.png";
 import KhanImg2 from "./assets/KhanImg2.png";
 import KhanImg3 from "./assets/KhanImg3.png";
@@ -75,7 +75,7 @@ export default function Khan() {
       {/* ── HERO ── */}
       <section className="khan__hero-section">
         <div className="khan__hero-img" ref={heroRef}>
-          <img src={KhanHero} alt={t("Khan-hero", "ХААН Банк төслийн нүүр зураг")} />
+          <img {...projectHeroes["/khan"]} fetchPriority="high" alt={t("Khan-hero", "ХААН Банк төслийн нүүр зураг")} />
         </div>
       </section>
 
@@ -98,16 +98,16 @@ export default function Khan() {
       {/* ── GRID ── */}
       <div className="khan__grid">
         <div className="khan__grid-item khan__grid-item--top-left" data-reveal="image">
-          <img src={KhanImg1} alt={t("Khan branding showcase layout", "ХААН Банк брэндийн загвар")} />
+          <img src={KhanImg1} loading="lazy" decoding="async" alt={t("Khan branding showcase layout", "ХААН Банк брэндийн загвар")} />
         </div>
         <div className="khan__grid-item khan__grid-item--top-right" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
-          <img src={KhanImg2} alt={t("Khan app interface", "ХААН Банк аппын интерфэйс")} />
+          <img src={KhanImg2} loading="lazy" decoding="async" alt={t("Khan app interface", "ХААН Банк аппын интерфэйс")} />
         </div>
         <div className="khan__grid-item khan__grid-item--full-middle" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
-          <img src={KhanImg3} alt={t("Khan feature showcase", "ХААН Банк аппын боломжууд")} />
+          <img src={KhanImg3} loading="lazy" decoding="async" alt={t("Khan feature showcase", "ХААН Банк аппын боломжууд")} />
         </div>
         <div className="khan__grid-item khan__grid-item--full-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
-          <img src={KhanImg4} alt={t("Khan user experience", "ХААН Банк хэрэглэгчийн туршлага")} />
+          <img src={KhanImg4} loading="lazy" decoding="async" alt={t("Khan user experience", "ХААН Банк хэрэглэгчийн туршлага")} />
         </div>
       </div>
 

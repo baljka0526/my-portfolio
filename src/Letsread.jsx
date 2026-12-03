@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 import useScrollReveal from "./useScrollReveal";
 import ScrollWordReveal from "./ScrollWordReveal";
 
-import LetsreadHero from "./assets/LetsreadHero.png";
+import { projectHeroes } from "./projectHeroes";
 import LetsreadImg1 from "./assets/LetsreadImg1.png";
 import LetsreadImg2 from "./assets/LetsreadImg2.png";
 import LetsreadImg3 from "./assets/LetsreadImg3.png";
@@ -75,7 +75,7 @@ export default function Letsread() {
       {/* ── HERO ── */}
       <section className="lr__hero-section">
         <div className="lr__hero-img" ref={heroRef}>
-          <img src={LetsreadHero} alt={t("Letsread-hero", "Let’s Read төслийн нүүр зураг")} />
+          <img {...projectHeroes["/letsread"]} fetchPriority="high" alt={t("Letsread-hero", "Let’s Read төслийн нүүр зураг")} />
         </div>
       </section>
 
@@ -98,16 +98,16 @@ export default function Letsread() {
       {/* ── GRID ── */}
       <div className="lr__grid">
         <div className="lr__grid-item lr__grid-item--full-top" data-reveal="image">
-          <img src={LetsreadImg1} alt={t("Letsread branding showcase layout", "Let’s Read брэндийн загвар")} />
+          <img src={LetsreadImg1} loading="lazy" decoding="async" alt={t("Letsread branding showcase layout", "Let’s Read брэндийн загвар")} />
         </div>
         <div className="lr__grid-item lr__grid-item--right" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
-          <img src={LetsreadImg2} alt={t("Letsread app interface", "Let’s Read аппын интерфэйс")} />
+          <img src={LetsreadImg2} loading="lazy" decoding="async" alt={t("Letsread app interface", "Let’s Read аппын интерфэйс")} />
         </div>
         <div className="lr__grid-item lr__grid-item--left-tall" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
-          <img src={LetsreadImg3} alt={t("Letsread feature showcase", "Let’s Read аппын боломжууд")} />
+          <img src={LetsreadImg3} loading="lazy" decoding="async" alt={t("Letsread feature showcase", "Let’s Read аппын боломжууд")} />
         </div>
         <div className="lr__grid-item lr__grid-item--right-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
-          <img src={LetsreadImg4} alt={t("Letsread user experience", "Let’s Read хэрэглэгчийн туршлага")} />
+          <img src={LetsreadImg4} loading="lazy" decoding="async" alt={t("Letsread user experience", "Let’s Read хэрэглэгчийн туршлага")} />
         </div>
       </div>
 

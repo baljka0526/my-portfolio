@@ -1,6 +1,7 @@
 .nav {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: repeat(3, max-content);
+  justify-content: space-between;
   align-items: center;
   padding: 12px 20px;
   width: 672px;
@@ -62,6 +63,10 @@ transform: translateX(-50%);
 
 .nav__link:hover {
   background: rgba(0, 0, 0, 0.06);
+}
+
+.nav__link:first-child {
+  padding-inline-start: 8px;
 }
 
 .nav__cta {

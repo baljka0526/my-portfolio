@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 import useScrollReveal from "./useScrollReveal";
 import ScrollWordReveal from "./ScrollWordReveal";
 
-import DataschoolHero from "./assets/DataschoolHero.png";
+import { projectHeroes } from "./projectHeroes";
 import DataschoolImg1 from "./assets/DataschoolImg1.png";
 import DataschoolImg2 from "./assets/DataschoolImg2.png";
 import DataschoolImg3 from "./assets/DataschoolImg3.png";
@@ -75,7 +75,7 @@ export default function Dataschool() {
       {/* ── HERO ── */}
       <section className="dataschool__hero-section">
         <div className="dataschool__hero-img" ref={heroRef}>
-          <img src={DataschoolHero} alt={t("Dataschool-hero", "Data School төслийн нүүр зураг")} />
+          <img {...projectHeroes["/dataschool"]} fetchPriority="high" alt={t("Dataschool-hero", "Data School төслийн нүүр зураг")} />
         </div>
       </section>
 
@@ -98,16 +98,16 @@ export default function Dataschool() {
       {/* ── GRID ── */}
       <div className="ds_grid">
         <div className="ds_grid-item ds_grid-item--full-top" data-reveal="image">
-          <img src={DataschoolImg1} alt={t("Dataschool branding showcase layout", "Data School брэндийн загвар")} />
+          <img src={DataschoolImg1} loading="lazy" decoding="async" alt={t("Dataschool branding showcase layout", "Data School брэндийн загвар")} />
         </div>
         <div className="ds_grid-item ds_grid-item--left" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
-          <img src={DataschoolImg2} alt={t("Dataschool app interface", "Data School аппын интерфэйс")} />
+          <img src={DataschoolImg2} loading="lazy" decoding="async" alt={t("Dataschool app interface", "Data School аппын интерфэйс")} />
         </div>
         <div className="ds_grid-item ds_grid-item--right" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
-          <img src={DataschoolImg3} alt={t("Dataschool feature showcase", "Data School аппын боломжууд")} />
+          <img src={DataschoolImg3} loading="lazy" decoding="async" alt={t("Dataschool feature showcase", "Data School аппын боломжууд")} />
         </div>
         <div className="ds_grid-item ds_grid-item--full-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
-          <img src={DataschoolImg4} alt={t("Dataschool user experience", "Data School хэрэглэгчийн туршлага")} />
+          <img src={DataschoolImg4} loading="lazy" decoding="async" alt={t("Dataschool user experience", "Data School хэрэглэгчийн туршлага")} />
         </div>
       </div>
 

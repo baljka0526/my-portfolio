@@ -8,6 +8,7 @@ import digipayLogo from "./assets/digipayLogo.svg";
 import khanLogo from "./assets/khanLogo.svg";
 import dataschoolLogo from "./assets/dataschoolLogo.svg";
 import LetsreadLogo from "./assets/LetsreadLogo.svg";
+import { preloadProjectHero } from "./projectHeroes";
 import { Link } from "react-router-dom";
 
 const ArrowDiagonal = () => (
@@ -72,6 +73,10 @@ export default function FeaturedWorks() {
             key={p.id}
             to={p.href}
             className="card"
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") preloadProjectHero(p.href);
+            }}
+            onFocus={() => preloadProjectHero(p.href)}
             data-reveal="image"
             style={{ "--reveal-delay": `${index * 90}ms` }}
           >

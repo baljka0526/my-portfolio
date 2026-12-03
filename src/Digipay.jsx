@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 import useScrollReveal from "./useScrollReveal";
 import ScrollWordReveal from "./ScrollWordReveal";
 
-import digipayHero from "./assets/digipay-hero.png";
+import { projectHeroes } from "./projectHeroes";
 import digipayImg1 from "./assets/digipay-img1.png";
 import digipayImg2 from "./assets/digipay-img2.png";
 import digipayImg3 from "./assets/digipay-img3.png";
@@ -70,7 +70,7 @@ export default function Digipay() {
       {/* ── HERO ── */}
       <section className="dp__hero-section">
         <div className="dp__hero-img" ref={heroRef}>
-          <img src={digipayHero} alt={t("Digipay hero", "Digipay төслийн нүүр зураг")} />
+          <img {...projectHeroes["/digipay"]} fetchPriority="high" alt={t("Digipay hero", "Digipay төслийн нүүр зураг")} />
         </div>
       </section>
 
@@ -93,16 +93,16 @@ export default function Digipay() {
       {/* ── GRID ── */}
       <div className="dp__grid">
         <div className="dp__grid-item dp__grid-item--full-top" data-reveal="image">
-          <img src={digipayImg1} alt={t("Digipay branding showcase layout", "Digipay брэндийн загвар")} />
+          <img src={digipayImg1} loading="lazy" decoding="async" alt={t("Digipay branding showcase layout", "Digipay брэндийн загвар")} />
         </div>
         <div className="dp__grid-item dp__grid-item--left" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
-          <img src={digipayImg2} alt={t("Digipay app interface", "Digipay аппын интерфэйс")} />
+          <img src={digipayImg2} loading="lazy" decoding="async" alt={t("Digipay app interface", "Digipay аппын интерфэйс")} />
         </div>
         <div className="dp__grid-item dp__grid-item--right-tall" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
-          <img src={digipayImg3} alt={t("Digipay feature showcase", "Digipay аппын боломжууд")} />
+          <img src={digipayImg3} loading="lazy" decoding="async" alt={t("Digipay feature showcase", "Digipay аппын боломжууд")} />
         </div>
         <div className="dp__grid-item dp__grid-item--left-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
-          <img src={digipayImg4} alt={t("Digipay user experience", "Digipay хэрэглэгчийн туршлага")} />
+          <img src={digipayImg4} loading="lazy" decoding="async" alt={t("Digipay user experience", "Digipay хэрэглэгчийн туршлага")} />
         </div>
       </div>
 

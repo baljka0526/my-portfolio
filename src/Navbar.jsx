@@ -2,12 +2,13 @@ import { useLanguage } from "./Language";
 import { useEffect, useRef } from "react";
 import LogoSvg from "./assets/Logo.svg";
 import "./Navbar.css";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 export default function Navbar() {
   const { language, setLanguage, t } = useLanguage();
   const navRef = useRef(null);
   const navigate = useNavigate();
+  const { pathname } = useLocation();
 
   useEffect(() => {
     const onScroll = () =>
@@ -21,17 +22,13 @@ export default function Navbar() {
     if (el) {
       el.scrollIntoView({ behavior: "smooth" });
     } else {
-      // not on homepage — navigate first then scroll
-      navigate("/");
-      setTimeout(() => {
-        document.querySelector(selector)?.scrollIntoView({ behavior: "smooth" });
-      }, 100);
+      navigate("/", { state: { scrollTo: selector } });
     }
   };
 
   return (
     <nav className="nav" ref={navRef}>
-      <Link to="/" className="nav__brand" onClick={() => window.scrollTo(0, 0)}>
+      <Link to="/" className="nav__brand" onClick={pathname === "/" ? () => window.scrollTo(0, 0) : undefined}>
         <img src={LogoSvg} alt="" className="nav__logo" />
         <span className="nav__name">Baljka</span>
       </Link>

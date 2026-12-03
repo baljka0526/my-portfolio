@@ -195,7 +195,9 @@ a, button, input, textarea, select {
 }
 
 .dp__desc-right {
-  max-width: 713px;
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
 }
 
 .dp__desc-right p {

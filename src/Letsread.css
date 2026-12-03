@@ -180,7 +180,9 @@ a, button, input, textarea, select {
 }
 
 .lr__desc-right {
-  max-width: 713px;
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
 }
 
 .lr__desc-right p {
