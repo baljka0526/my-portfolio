@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import "./Digipay.css";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
@@ -13,6 +14,7 @@ import digipayImg3 from "./assets/digipay-img3.png";
 import digipayImg4 from "./assets/digipay-img4.png";
 
 export default function Digipay() {
+  const { language, t } = useLanguage();
   const heroRef = useRef(null);
   const revealRootRef = useRef(null);
   useScrollReveal(revealRootRef);
@@ -67,7 +69,7 @@ export default function Digipay() {
       {/* ── HERO ── */}
       <section className="dp__hero-section">
         <div className="dp__hero-img" ref={heroRef}>
-          <img src={digipayHero} alt="Digipay hero" />
+          <img src={digipayHero} alt={t("Digipay hero", "Digipay төслийн нүүр зураг")} />
         </div>
       </section>
 
@@ -75,18 +77,14 @@ export default function Digipay() {
       <div className="dp__desc">
         <div className="dp__desc-left" data-reveal="text">
           <h2 className="dp__headline">
-            <span className="hl-sans">Built to</span>
+            <span className="hl-sans">{t("Built to", "Удаан хэрэглэхээр")}</span>
             <br />
-            <em className="hl-serif">Last.</em>
+            <em className="hl-serif">{t("Last.", "бүтээв.")}</em>
           </h2>
         </div>
         <div className="dp__desc-right">
-          <ScrollWordReveal>
-            <strong>Digi Pay</strong> is a next-generation Mongolian superapp
-            designed to simplify everyday financial life through one connected
-            digital ecosystem. It combines payments, banking, lifestyle
-            services, and mini-app experiences into a single platform built for
-            speed, convenience, and personalization.
+          <ScrollWordReveal key={language}>
+            <strong>{t("Digi Pay", "Digipay супер апп")}</strong>{t(" is a next-generation Mongolian superapp designed to simplify everyday financial life through one connected digital ecosystem. It combines payments, banking, lifestyle services, and mini-app experiences into a single platform built for speed, convenience, and personalization.", " нь өдөр тутмын санхүүгээ нэг дороос хялбар удирдахад зориулсан Монголын шинэ үеийн апп юм. Төлбөр, банк, өдөр тутмын үйлчилгээ болон мини аппуудыг нэг платформд нэгтгэж, хурдан, хялбар, хэрэглэгч бүрд тохирсон үйлчилгээг хүргэдэг.")}
           </ScrollWordReveal>
         </div>
       </div>
@@ -94,16 +92,16 @@ export default function Digipay() {
       {/* ── GRID ── */}
       <div className="dp__grid">
         <div className="dp__grid-item dp__grid-item--full-top" data-reveal="image">
-          <img src={digipayImg1} alt="Digipay branding showcase layout" />
+          <img src={digipayImg1} alt={t("Digipay branding showcase layout", "Digipay брэндийн загвар")} />
         </div>
         <div className="dp__grid-item dp__grid-item--left" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
-          <img src={digipayImg2} alt="Digipay app interface" />
+          <img src={digipayImg2} alt={t("Digipay app interface", "Digipay аппын интерфэйс")} />
         </div>
         <div className="dp__grid-item dp__grid-item--right-tall" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
-          <img src={digipayImg3} alt="Digipay feature showcase" />
+          <img src={digipayImg3} alt={t("Digipay feature showcase", "Digipay аппын боломжууд")} />
         </div>
         <div className="dp__grid-item dp__grid-item--left-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
-          <img src={digipayImg4} alt="Digipay user experience" />
+          <img src={digipayImg4} alt={t("Digipay user experience", "Digipay хэрэглэгчийн туршлага")} />
         </div>
       </div>
 

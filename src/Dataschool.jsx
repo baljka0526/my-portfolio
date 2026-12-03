@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import "./Dataschool.css";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
@@ -13,6 +14,7 @@ import DataschoolImg3 from "./assets/DataschoolImg3.png";
 import DataschoolImg4 from "./assets/DataschoolImg4.png";
 
 export default function Dataschool() {
+  const { language, t } = useLanguage();
   const heroRef = useRef(null);
   const revealRootRef = useRef(null);
   useScrollReveal(revealRootRef);
@@ -72,7 +74,7 @@ export default function Dataschool() {
       {/* ── HERO ── */}
       <section className="dataschool__hero-section">
         <div className="dataschool__hero-img" ref={heroRef}>
-          <img src={DataschoolHero} alt="Dataschool-hero" />
+          <img src={DataschoolHero} alt={t("Dataschool-hero", "Data School төслийн нүүр зураг")} />
         </div>
       </section>
 
@@ -80,14 +82,14 @@ export default function Dataschool() {
       <div className="dataschool__desc">
         <div className="dataschool__desc-left" data-reveal="text">
           <h2 className="dataschool__headline">
-            <span className="hl-sans">Think in</span>
+            <span className="hl-sans">{t("Think in", "Өгөгдлөөр")}</span>
             <br />
-            <em className="hl-serif">Data.</em>
+            <em className="hl-serif">{t("Data.", "сэтгэе.")}</em>
           </h2>
         </div>
         <div className="dataschool__desc-right">
-          <ScrollWordReveal>
-            <strong>Dataschool  App</strong> is a modern learning platform designed to make data and AI education accessible to everyone. It brings together expert-led courses, practical projects, and career-focused learning paths in one unified ecosystem.
+          <ScrollWordReveal key={language}>
+            <strong>{t("Dataschool  App", "Data School")}</strong>{t(" is a modern learning platform designed to make data and AI education accessible to everyone. It brings together expert-led courses, practical projects, and career-focused learning paths in one unified ecosystem.", " нь өгөгдөл, хиймэл оюуны сургалтыг хүн бүрд хүртээмжтэй болгох цахим платформ юм. Мэргэжилтнүүдийн заадаг хичээл, практик төсөл, ажил мэргэжилд чиглэсэн сургалтын хөтөлбөрүүдийг нэг дор багтаадаг.")}
           </ScrollWordReveal>
         </div>
       </div>
@@ -95,16 +97,16 @@ export default function Dataschool() {
       {/* ── GRID ── */}
       <div className="ds_grid">
         <div className="ds_grid-item ds_grid-item--full-top" data-reveal="image">
-          <img src={DataschoolImg1} alt="Dataschool branding showcase layout" />
+          <img src={DataschoolImg1} alt={t("Dataschool branding showcase layout", "Data School брэндийн загвар")} />
         </div>
         <div className="ds_grid-item ds_grid-item--left" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
-          <img src={DataschoolImg2} alt="Dataschool app interface" />
+          <img src={DataschoolImg2} alt={t("Dataschool app interface", "Data School аппын интерфэйс")} />
         </div>
         <div className="ds_grid-item ds_grid-item--right" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
-          <img src={DataschoolImg3} alt="Dataschool feature showcase" />
+          <img src={DataschoolImg3} alt={t("Dataschool feature showcase", "Data School аппын боломжууд")} />
         </div>
         <div className="ds_grid-item ds_grid-item--full-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
-          <img src={DataschoolImg4} alt="Dataschool user experience" />
+          <img src={DataschoolImg4} alt={t("Dataschool user experience", "Data School хэрэглэгчийн туршлага")} />
         </div>
       </div>
 

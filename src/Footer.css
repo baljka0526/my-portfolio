@@ -1,6 +1,5 @@
 /* ── Footer ── */
 .footer {
-  font-family: 'DM Sans', sans-serif;
   background: radial-gradient(
     80% 120% at 50% 0%,
     rgba(0, 15, 22, 1) 21%,
@@ -35,7 +34,6 @@
 }
 
 .footer__h1 {
-  font-family: 'DM Sans', sans-serif;
   font-weight: 500;
   font-size: 56px;
   line-height: 60px;
@@ -46,7 +44,6 @@
 }
 
 .footer__h2 {
-  font-family: 'Playfair Display', serif;
   font-weight: 500;
   font-style: italic;
   font-size: 179px;
@@ -71,7 +68,6 @@
   padding: 14px 24px;
   background: #FF9123;
   border-radius: 16px;
-  font-family: 'DM Sans', sans-serif;
   font-weight: 500;
   font-size: 16px;
   line-height: 20px;
@@ -99,7 +95,6 @@
 }
 
 .footer__col-label {
-  font-family: 'DM Sans', sans-serif;
   font-weight: 600;
   font-size: 24px;
   line-height: 28px;
@@ -114,7 +109,6 @@
 
 .footer__col-links a,
 .footer__col-links span {
-  font-family: 'DM Sans', sans-serif;
   font-weight: 400;
   font-size: 16px;
   line-height: 20px;

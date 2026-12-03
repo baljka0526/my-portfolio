@@ -1,3 +1,4 @@
+import { LanguageProvider } from './Language';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Hero from './Hero';
 import FeaturedWorks from './FeaturedWorks';
@@ -29,13 +30,15 @@ function Home() {
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/digipay" element={<Digipay />} />
-        <Route path="/khan" element={<Khan />} />
-        <Route path="/dataschool" element={<Dataschool />} />
-        <Route path="/letsread" element={<Letsread />} />
-      </Routes>
+      <LanguageProvider>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/digipay" element={<Digipay />} />
+          <Route path="/khan" element={<Khan />} />
+          <Route path="/dataschool" element={<Dataschool />} />
+          <Route path="/letsread" element={<Letsread />} />
+        </Routes>
+      </LanguageProvider>
     </BrowserRouter>
   );
 }

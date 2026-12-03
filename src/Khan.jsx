@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import "./Khan.css";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
@@ -13,6 +14,7 @@ import KhanImg3 from "./assets/KhanImg3.png";
 import KhanImg4 from "./assets/KhanImg4.png";
 
 export default function Khan() {
+  const { language, t } = useLanguage();
   const heroRef = useRef(null);
   const revealRootRef = useRef(null);
   useScrollReveal(revealRootRef);
@@ -48,7 +50,7 @@ export default function Khan() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const title = "KHAN BANK";
+  const title = t("KHAN BANK", "ХААН БАНК");
 
   return (
     <div className="khan" ref={revealRootRef}>
@@ -72,7 +74,7 @@ export default function Khan() {
       {/* ── HERO ── */}
       <section className="khan__hero-section">
         <div className="khan__hero-img" ref={heroRef}>
-          <img src={KhanHero} alt="Khan-hero" />
+          <img src={KhanHero} alt={t("Khan-hero", "ХААН Банк төслийн нүүр зураг")} />
         </div>
       </section>
 
@@ -80,14 +82,14 @@ export default function Khan() {
       <div className="khan__desc">
         <div className="khan__desc-left" data-reveal="text">
           <h2 className="khan__headline">
-            <span className="hl-sans">Growing</span>
+            <span className="hl-sans">{t("Growing", "Хамтдаа")}</span>
             <br />
-            <em className="hl-sans">Together.</em>
+            <em className="hl-sans">{t("Together.", "өсөж хөгжье.")}</em>
           </h2>
         </div>
         <div className="khan__desc-right">
-          <ScrollWordReveal>
-            <strong>Khan Bank App</strong> is a modern digital banking platform built to make everyday finance seamless, secure, and accessible. It brings together banking, payments, savings, lending, lifestyle services, and smart digital experiences into one intuitive ecosystem designed for speed, convenience, and personalized financial management.
+          <ScrollWordReveal key={language}>
+            <strong>{t("Khan Bank App", "ХААН Банкны апп")}</strong>{t(" is a modern digital banking platform built to make everyday finance seamless, secure, and accessible. It brings together banking, payments, savings, lending, lifestyle services, and smart digital experiences into one intuitive ecosystem designed for speed, convenience, and personalized financial management.", " нь өдөр тутмын санхүүгийн үйлчилгээг хялбар, аюулгүй, хүртээмжтэй болгох дижитал банкны платформ юм. Банкны үйлчилгээ, төлбөр, хадгаламж, зээл болон өдөр тутмын бусад үйлчилгээг нэг дор нэгтгэж, санхүүгээ өөрийн хэрэгцээнд нийцүүлэн хурдан, хялбар удирдах боломж олгодог.")}
           </ScrollWordReveal>
         </div>
       </div>
@@ -95,16 +97,16 @@ export default function Khan() {
       {/* ── GRID ── */}
       <div className="khan__grid">
         <div className="khan__grid-item khan__grid-item--top-left" data-reveal="image">
-          <img src={KhanImg1} alt="Khan branding showcase layout" />
+          <img src={KhanImg1} alt={t("Khan branding showcase layout", "ХААН Банк брэндийн загвар")} />
         </div>
         <div className="khan__grid-item khan__grid-item--top-right" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
-          <img src={KhanImg2} alt="Khan app interface" />
+          <img src={KhanImg2} alt={t("Khan app interface", "ХААН Банк аппын интерфэйс")} />
         </div>
         <div className="khan__grid-item khan__grid-item--full-middle" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
-          <img src={KhanImg3} alt="Khan feature showcase" />
+          <img src={KhanImg3} alt={t("Khan feature showcase", "ХААН Банк аппын боломжууд")} />
         </div>
         <div className="khan__grid-item khan__grid-item--full-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
-          <img src={KhanImg4} alt="Khan user experience" />
+          <img src={KhanImg4} alt={t("Khan user experience", "ХААН Банк хэрэглэгчийн туршлага")} />
         </div>
       </div>
 

@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import "./Letsread.css";
 import Footer from "./Footer";
 import Navbar from "./Navbar";
@@ -13,6 +14,7 @@ import LetsreadImg3 from "./assets/LetsreadImg3.png";
 import LetsreadImg4 from "./assets/LetsreadImg4.png";
 
 export default function Letsread() {
+  const { language, t } = useLanguage();
   const heroRef = useRef(null);
   const revealRootRef = useRef(null);
   useScrollReveal(revealRootRef);
@@ -72,7 +74,7 @@ export default function Letsread() {
       {/* ── HERO ── */}
       <section className="lr__hero-section">
         <div className="lr__hero-img" ref={heroRef}>
-          <img src={LetsreadHero} alt="Letsread-hero" />
+          <img src={LetsreadHero} alt={t("Letsread-hero", "Let’s Read төслийн нүүр зураг")} />
         </div>
       </section>
 
@@ -80,14 +82,14 @@ export default function Letsread() {
       <div className="lr__desc">
         <div className="lr__desc-left" data-reveal="text">
           <h2 className="lr__headline">
-            <span className="hl-sans">Connect, Create,</span>
+            <span className="hl-sans">{t("Connect, Create,", "Холбогдож, бүтээж,")}</span>
             <br />
-            <em className="hl-sans">Read, Thrive.</em>
+            <em className="hl-sans">{t("Read, Thrive.", "уншиж, хөгжье.")}</em>
           </h2>
         </div>
         <div className="lr__desc-right">
-          <ScrollWordReveal>
-            <strong>Let's Read</strong> is a digital learning platform designed to support children's reading and literacy development. It brings together engaging stories, educational books, and interactive learning experiences in one safe and accessible environment.
+          <ScrollWordReveal key={language}>
+            <strong>{t("Let's Read", "Let’s Read")}</strong>{t(" is a digital learning platform designed to support children's reading and literacy development. It brings together engaging stories, educational books, and interactive learning experiences in one safe and accessible environment.", " нь хүүхдийн унших, бичиг үсгийн чадварыг хөгжүүлэх цахим сургалтын платформ юм. Сонирхолтой өгүүллэг, танин мэдэхүйн ном, интерактив сургалтын материалыг аюулгүй, ашиглахад хялбар орчинд нэгтгэдэг.")}
           </ScrollWordReveal>
         </div>
       </div>
@@ -95,16 +97,16 @@ export default function Letsread() {
       {/* ── GRID ── */}
       <div className="lr__grid">
         <div className="lr__grid-item lr__grid-item--full-top" data-reveal="image">
-          <img src={LetsreadImg1} alt="Letsread branding showcase layout" />
+          <img src={LetsreadImg1} alt={t("Letsread branding showcase layout", "Let’s Read брэндийн загвар")} />
         </div>
         <div className="lr__grid-item lr__grid-item--right" data-reveal="image" style={{ "--reveal-delay": "90ms" }}>
-          <img src={LetsreadImg2} alt="Letsread app interface" />
+          <img src={LetsreadImg2} alt={t("Letsread app interface", "Let’s Read аппын интерфэйс")} />
         </div>
         <div className="lr__grid-item lr__grid-item--left-tall" data-reveal="image" style={{ "--reveal-delay": "180ms" }}>
-          <img src={LetsreadImg3} alt="Letsread feature showcase" />
+          <img src={LetsreadImg3} alt={t("Letsread feature showcase", "Let’s Read аппын боломжууд")} />
         </div>
         <div className="lr__grid-item lr__grid-item--right-bottom" data-reveal="image" style={{ "--reveal-delay": "270ms" }}>
-          <img src={LetsreadImg4} alt="Letsread user experience" />
+          <img src={LetsreadImg4} alt={t("Letsread user experience", "Let’s Read хэрэглэгчийн туршлага")} />
         </div>
       </div>
 

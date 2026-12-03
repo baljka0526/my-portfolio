@@ -90,6 +90,10 @@ a, button, input, textarea, select {
   line-height: 1.1;
 }
 
+.lr__title-letter + .lr__title-letter {
+  margin-inline-start: -0.02em;
+}
+
 .lr__title-letter span {
   display: inline-block;
   opacity: 0;
@@ -167,12 +171,10 @@ a, button, input, textarea, select {
 }
 
 .hl-sans {
-  font-family: 'DM Sans', sans-serif;
   font-weight: 700;
 }
 
 .hl-serif {
-  font-family: 'Playfair Display', serif;
   font-style: italic;
   font-weight: 500;
 }

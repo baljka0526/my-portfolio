@@ -9,7 +9,6 @@ html, body {
   margin: 0;
   padding: 0;
   overflow-x: hidden;
-  font-family: "DM Sans", sans-serif;
 }
 
 img {
@@ -107,6 +106,10 @@ a, button, input, textarea, select {
   line-height: 1.1;
 }
 
+.dp__title-letter + .dp__title-letter {
+  margin-inline-start: -0.02em;
+}
+
 .dp__title-letter span {
   display: inline-block;
   opacity: 0;
@@ -183,12 +186,10 @@ a, button, input, textarea, select {
 }
 
 .hl-sans {
-  font-family: "DM Sans", sans-serif;
   font-weight: 700;
 }
 
 .hl-serif {
-  font-family: "Playfair Display", serif;
   font-style: italic;
   font-weight: 500;
 }

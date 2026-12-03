@@ -1,3 +1,4 @@
+import { useLanguage } from "./Language";
 import "./FeaturedWorks.css";
 import digipayImg from "./assets/digipay.png";
 import khanImg from "./assets/khan.png";
@@ -15,12 +16,12 @@ const ArrowDiagonal = () => (
   </svg>
 );
 
-const projects = [
+const getProjects = (t) => [
   {
     id: "digipay",
-    tag: "Mobile App, Branding",
-    title: "Digipay Super app",
-    subtitle: "One app that handles everything",
+    tag: t("Mobile App, Branding", "Гар утасны апп, брэндинг"),
+    title: t("Digipay Super app", "Digipay супер апп"),
+    subtitle: t("One app that handles everything", "Бүх үйлчилгээг нэг апп-д"),
     bg: "card__img--digipay",
     image: digipayImg,
     logo: digipayLogo,
@@ -28,9 +29,9 @@ const projects = [
   },
   {
     id: "khan",
-    tag: "Mobile app, Web, Kiosk",
-    title: "Khan Bank",
-    subtitle: "Largest bank in Mongolia",
+    tag: t("Mobile app, Web, Kiosk", "Гар утасны апп, вэб, киоск"),
+    title: t("Khan Bank", "ХААН Банк"),
+    subtitle: t("Largest bank in Mongolia", "Монголын хамгийн том банк"),
     bg: "card__img--khan",
     image: khanImg,
     logo: khanLogo,
@@ -38,9 +39,9 @@ const projects = [
   },
   {
     id: "dataschool",
-    tag: "Web, Branding",
+    tag: t("Web, Branding", "Вэб, брэндинг"),
     title: "Data-School.mn",
-    subtitle: "Online learning platform",
+    subtitle: t("Online learning platform", "Цахим сургалтын платформ"),
     bg: "card__img--dataschool",
     image: dataschoolImg,
     logo: dataschoolLogo,
@@ -48,9 +49,9 @@ const projects = [
   },
   {
     id: "letsread",
-    tag: "Mobile app",
+    tag: t("Mobile app", "Гар утасны апп"),
     title: "Let's Read",
-    subtitle: "Online book reading platform for kids",
+    subtitle: t("Online book reading platform for kids", "Хүүхдийн цахим номын платформ"),
     bg: "card__img--letsread",
     image: LetsreadImg,
     logo: LetsreadLogo,
@@ -59,9 +60,11 @@ const projects = [
 ];
 
 export default function FeaturedWorks() {
+  const { t } = useLanguage();
+  const projects = getProjects(t);
   return (
     <section className="fw">
-      <h2 className="fw__heading" data-reveal="text">Featured works</h2>
+      <h2 className="fw__heading" data-reveal="text">{t("Featured works", "Онцлох төслүүд")}</h2>
 
       <div className="fw__grid">
         {projects.map((p, index) => (
@@ -76,7 +79,7 @@ export default function FeaturedWorks() {
               {p.logo && (
                 <img
                   src={p.logo}
-                  alt={`${p.title} logo`}
+                  alt=""
                   className="card__logo"
                 />
               )}

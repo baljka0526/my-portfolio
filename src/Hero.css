@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,400;0,9..40,500;1,9..40,500&family=Playfair+Display:ital,wght@1,500&display=swap');
-
 :root {
   --bg:           #EDF8FD;
   --blue:         #0097DE;
@@ -17,7 +15,6 @@
 a { text-decoration: none; color: inherit; }
 
 .port {
-  font-family: 'DM Sans', sans-serif;
   background: var(--bg);
   position: relative;
   overflow: hidden;
@@ -46,7 +43,7 @@ a { text-decoration: none; color: inherit; }
   display: flex; align-items: center; gap: 13px;
   animation: fadeUp 0.6s ease both 0.05s;
 }
-.hero__greeting-text { font-weight: 200; font-size: 38px; line-height: 40px; color: var(--black); }
+.hero__greeting-text { font-weight: 400; font-size: 38px; line-height: 40px; color: var(--black); }
 .hero__greeting-wave { font-size: 32px; line-height: 40px; }
 
 .hero__headline {
@@ -54,8 +51,8 @@ a { text-decoration: none; color: inherit; }
   color: var(--black); margin-top: 20px; max-width: 900px;
   animation: fadeUp 0.6s ease both 0.13s;
 }
-.hl-sans  { font-family: 'DM Sans', sans-serif; font-weight: 500; font-style: normal; }
-.hl-serif { font-family: 'Playfair Display', serif; font-weight: 500; font-style: italic; }
+.hl-sans  { font-weight: 500; font-style: normal; }
+.hl-serif { font-weight: 500; font-style: italic; }
 
 /* ════ BADGE STACK ════ */
 .badge-stack {
@@ -107,7 +104,6 @@ a { text-decoration: none; color: inherit; }
 
 .badge__label,
 .badge__action {
-  font-family: 'DM Sans', sans-serif;
   font-weight: 400; font-size: 16px; color: var(--white);
   white-space: nowrap;
 }
@@ -129,7 +125,7 @@ a { text-decoration: none; color: inherit; }
   animation: fadeUp 0.6s ease both 0.20s;
 }
 .hero__bio { font-weight: 400; font-size: 32px; line-height: 36px; color: var(--white); max-width: 900px; }
-.hero__sub { font-family: 'Playfair Display', serif; font-weight: 500; font-style: italic; font-size: 56px; line-height: 60px; color: var(--white); }
+.hero__sub { font-weight: 500; font-style: italic; font-size: 56px; line-height: 60px; color: var(--white); }
 
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
