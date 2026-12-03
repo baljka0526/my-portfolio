@@ -162,13 +162,14 @@ a { text-decoration: none; color: inherit; }
 @media (max-width: 520px) {
   :root { --px: 20px; }
   .hero__top { padding-top: 120px; padding-bottom: 140px; }
-  .hero__greeting-text { font-size: 24px; }
+  .hero__greeting-text { font-size: 20px; line-height: 26px; }
   .hero__greeting-wave { font-size: 24px; }
   .hero__headline { font-size: 32px; line-height: 40px; }
   .hero__bio { font-size: 18px; line-height: 26px; }
   .hero__sub { font-size: 28px; line-height: 36px; }
   .badge-stack { right: 12px; width: 170px; height: 140px; }
   .badge--orange { top: 45px; padding: 14px 14px 100px 14px; }
-  .badge--purple { top: 100px; padding: 14px 14px 40px 14px; }
+  .badge--purple { top: 112px; max-width: calc(100% - 10px); padding: 14px 14px 40px 14px; }
+  .badge--purple .badge__label { white-space: normal; }
   .badge__label, .badge__action { font-size: 13px; }
 }

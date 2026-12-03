@@ -148,7 +148,7 @@
 
 @media (max-width: 768px) {
   .mo { padding: 0 24px 80px; gap: 28px; }
-  .mo__title { font-size: 40px; }
+  .mo__title { font-size: 40px; line-height: 1.15; }
   .mo__cards { flex-direction: column; }
   .offer__name { font-size: 26px; }
 }
