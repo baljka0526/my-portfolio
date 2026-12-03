@@ -1,6 +1,7 @@
 import { useLanguage } from "./Language";
 import "./Khan.css";
 import Footer from "./Footer";
+import ProjectContribution from "./ProjectContribution";
 import Navbar from "./Navbar";
 import Cursor from "./Cursor";
 import { useEffect, useRef } from "react";
@@ -109,6 +110,13 @@ export default function Khan() {
           <img src={KhanImg4} alt={t("Khan user experience", "ХААН Банк хэрэглэгчийн туршлага")} />
         </div>
       </div>
+
+      <ProjectContribution classPrefix="khan">
+        {t(
+          "With over two million customers, Khan Bank is one of Mongolia’s largest banks. Designing for such a broad customer base challenged me to create interfaces that worked for people with different needs and to pay close attention to accessibility. I also introduced the bank’s first design system, which helped both design and engineering teams work much faster.",
+          "Хаан Банк нь Монголын томоохон банкуудын нэг бөгөөд одоогоор 2 сая гаруй харилцагчтай. Томоохон хэмжээний харилцагчийн сегменттэй тул илүү General дизайн гаргах, хүртээмжтэй байдал дээр анхаарах гэх мэт сорилттой тулгарсан. Мөн анх удаа банканд Дизайн системийг оруулж өгсөн бөгөөд үүний үндсэнд дизайн болон хөгжүүлэлтийн хурд маш ихээр хурдассан."
+        )}
+      </ProjectContribution>
 
       <Footer />
     </div>

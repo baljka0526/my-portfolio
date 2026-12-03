@@ -1,6 +1,7 @@
 import { useLanguage } from "./Language";
 import "./Digipay.css";
 import Footer from "./Footer";
+import ProjectContribution from "./ProjectContribution";
 import Navbar from "./Navbar";
 import Cursor from "./Cursor";
 import { useEffect, useRef } from "react";
@@ -104,6 +105,13 @@ export default function Digipay() {
           <img src={digipayImg4} alt={t("Digipay user experience", "Digipay хэрэглэгчийн туршлага")} />
         </div>
       </div>
+
+      <ProjectContribution classPrefix="dp">
+        {t(
+          "Over six months, I helped take Digipay from identifying what users needed and where they struggled to delivering the final product. I worked across the full design process, from interviews and user research to journey mapping and prototyping. Along the way, I learned how to communicate with business and engineering teams and align them around a shared direction.",
+          "Хэрэглэгчийн асуудал болон хүсэж буй зүйлсийг тодорхойлохоос эхлээд ярилцлага, хэрэглэгчийн судалгаа, туулах зам, туршилтын хувилбар зэрэг бүхий л шат дамжлагыг дамжин 6 сарын дотор эцсийн бүтээгдэхүүнийг бий болгосон. Бүтээгдэхүүнийг хөгжүүлэх явцад бизнес болон хөгжүүлэлтийн багуудтай хэрхэн ойлголцох, нэг шугаманд оруулах тал дээр маш их зүйл сурч мэдэж чадсан."
+        )}
+      </ProjectContribution>
 
       <Footer />
     </div>

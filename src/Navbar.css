@@ -3,7 +3,7 @@
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
   padding: 12px 20px;
-  width: 720px;
+  width: 672px;
   max-width: calc(100% - 48px);
   background: rgba(255, 255, 255, 0.32);
   backdrop-filter: blur(20px);

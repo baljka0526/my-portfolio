@@ -198,7 +198,7 @@ a, button, input, textarea, select {
    GRID
 ========================= */
 .lr__grid {
-  margin: clamp(40px, 8vw, 80px) clamp(20px, 10vw, 180px) 160px;
+  margin: clamp(40px, 8vw, 80px) clamp(20px, 10vw, 180px) 0;
 
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -257,7 +257,7 @@ a, button, input, textarea, select {
 
   .lr__grid {
     grid-template-columns: 1fr;
-    margin: 40px 20px 120px;
+    margin: 40px 20px 0;
   }
 
   .lr__grid-item {

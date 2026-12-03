@@ -199,7 +199,7 @@ a, button, input, textarea, select {
    GRID
 ========================= */
 .ds_grid {
-  margin: clamp(40px, 8vw, 80px) clamp(20px, 10vw, 180px) 160px;
+  margin: clamp(40px, 8vw, 80px) clamp(20px, 10vw, 180px) 0;
 
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -261,7 +261,7 @@ a, button, input, textarea, select {
 
   .ds_grid {
     grid-template-columns: 1fr;
-    margin: 40px 20px 120px;
+    margin: 40px 20px 0;
   }
 
   .ds_grid-item {

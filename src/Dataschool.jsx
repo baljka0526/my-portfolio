@@ -1,6 +1,7 @@
 import { useLanguage } from "./Language";
 import "./Dataschool.css";
 import Footer from "./Footer";
+import ProjectContribution from "./ProjectContribution";
 import Navbar from "./Navbar";
 import Cursor from "./Cursor";
 import { useEffect, useRef } from "react";
@@ -109,6 +110,13 @@ export default function Dataschool() {
           <img src={DataschoolImg4} alt={t("Dataschool user experience", "Data School хэрэглэгчийн туршлага")} />
         </div>
       </div>
+
+      <ProjectContribution classPrefix="dataschool">
+        {t(
+          "I set out to bring contemporary design patterns to Data School’s online learning platform. With data analysis and data science evolving rapidly, I worked to understand what learners and the client needed and used those insights to shape the design.",
+          "Онлайн сургалтын платформд орчин үеийн шинэлэг загваруудыг шингээж ажиллахыг зорьсон. Дата анализ, шинжлэх ухаан үсрэнгүй хөгжиж буй энэ үед харилцагч болон захиалагч талын хүсэлтийг ойлгож дизайныг гаргасан."
+        )}
+      </ProjectContribution>
 
       <Footer />
     </div>
